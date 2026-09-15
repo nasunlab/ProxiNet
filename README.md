@@ -1,8 +1,6 @@
-# ProxiNet
+# ProxiNet: A Heterogeneous Graph Neural Network for Inferring Spatial Organization of the Brain from Single-Cell Transcriptomics
 
-ProxiNet: A Heterogeneous Graph Neural Network for Inferring Spatial Organization of the Brain from Single-Cell Transcriptomics
-
-This guide provides instructions for setting up and running the ProxiNet locally using conda environment.
+This package implements full framework of ProxiNet which includes a main module (ProxiGNN) and two downstream processers (Predictor and Embedder). It provides flexible setting of parameters as well as choices of training samples. The following guide provides instructions from setting up ProxiNet, preparing input to running the package locally.
 
 ## Prerequisites
 
