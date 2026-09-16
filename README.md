@@ -79,10 +79,10 @@ python -m proxinet.merfish.main
 
 ## Input Preparation
 
-All input files should be included in a single directory (`merfish_data/` in this example) and be placed under `proxinet/data/`. We also include part of the scripts used to pre-generate these files in the `jupyter_notebooks/`.
+All input files should be included in a single directory (`merfish_data/` in this example) and be placed under `proxinet/data/`. We also include the scripts used to pre-generate these files in the `jupyter_notebooks/`.
 
 ### 1. Gene Expression Matrices
-Gene expression matrices should be saved in AnnData object `.h5ad` under a folder named `gene_exp_matrix_sliced/` with each individual file records raw expression for a sample. In the MERFISH case we expect the file names to be `Zhuang-ABCA-1001.h5ad`, `Zhuang-ABCA-1002.h5ad`, ...
+Gene expression matrices should be saved in AnnData object `.h5ad` under a folder named `gene_exp_matrix_sliced/` with each individual file recording raw expression for a sample. In the MERFISH case we expect the file names to be `Zhuang-ABCA-1001.h5ad`, `Zhuang-ABCA-1002.h5ad`, ...
 
 ### 2. Positive Cell Pairs
 All cell pairs meeting the proximity threshold are pre-calculated and saved in a file named "all_edges_weight.parquet" for faster data preparation.
@@ -101,7 +101,14 @@ Graph caches speed up repeated runs and are generated in the `graph_cache/` fold
 
 ## Configuration
 
-All hyper-parameters are stored in the configuration file `proxinet/config/config.py`.
+All hyper-parameters are stored in the configuration file `proxinet/config/config.py`. Important parameters include:
+- **MERFISH_DIR**: The directory holds all input datasets for MERFISH samples (default as `proxinet/data/MERFISH_data/`).
+- **LEARNING_RATE**: The initial learning rate (default as 1e-4).
+- **RESUME_TRAINING**: Whether the run is continue training on a saved model.
+- **MODEL_PATH**: The directory used to save the model file (default as `proxinet/trained_models_MERFISH/`).
+- **TRAIN**: The basic mode for proximity prediction.
+- **TRAIN_WITH_INFERENCE**: The extended mode for coordinate inference.
+- **GENE_2_GENE**: Whether the graphs include gene to gene links.
 
 ## Project Structure
 
