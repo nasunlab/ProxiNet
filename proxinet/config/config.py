@@ -10,7 +10,7 @@ import logging
 
 LOGGING_LEVEL = logging.INFO
 
-# Find the project root directory (assuming config.py is in spatiGNN/config/)
+# Find the project root directory (assuming config.py is in proxinet/config/)
 PROJECT_ROOT = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 )
@@ -23,10 +23,10 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 DATASET = "merfish"
 # DATASET = "starmap"
 # DATASET = "slideseq"
-MERFISH_DIR = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "merfish_data")
-STARMAP_DIR = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "starmap_data")
-SLIDESEQ_DIR = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "slideseq_data")  # Example if Slideseq data is moved
-MERFISH_REGION_DIR = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "merfish_region_data")
+MERFISH_DIR = os.path.join(PROJECT_ROOT, "proxinet", "data", "merfish_data")
+STARMAP_DIR = os.path.join(PROJECT_ROOT, "proxinet", "data", "starmap_data")
+SLIDESEQ_DIR = os.path.join(PROJECT_ROOT, "proxinet", "data", "slideseq_data")
+MERFISH_REGION_DIR = os.path.join(PROJECT_ROOT, "proxinet", "data", "merfish_region_data")
 
 # --- Add Merfish sliced directory ---
 # MERFISH_GENE_EXP_DIR = pathlib.Path(MERFISH_DIR) / "gene_exp_matrix"
@@ -36,24 +36,20 @@ MERFISH_REGION_DIR = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "merfish_reg
 # Model configuration
 FEATURE_SIZE = None  # Will be set after loading total_genes
 HIDDEN_FEATURES = 256
-# HIDDEN_FEATURES = 64
-# DROPOUT_RATE_1 = 0.8
 DROPOUT_RATE_1 = 0.25
-# DROPOUT_RATE_2 = 0.5
 DROPOUT_RATE_2 = 0.25
 DROPOUT_RATE_3 = 0.25
-# LEARNING_RATE = 1e-4
-LEARNING_RATE = 1e-5
+LEARNING_RATE = 1e-4
+# LEARNING_RATE = 1e-5
 L1_RATE = 1e-5
 L2_RATE = 1e-5
 BATCH_SIZE = 1024
-# BATCH_SIZE = 5120
 NUM_EPOCHS = 300
 # NUM_EPOCHS = 1000
 
 # Training configuration
-# RESUME_TRAINING = False
-RESUME_TRAINING = True
+RESUME_TRAINING = False
+# RESUME_TRAINING = True
 START_EPOCH = 'best'
 # MODEL_PATH = pathlib.Path("trained_models")
 MODEL_PATH = pathlib.Path(f"trained_models_{DATASET}")
@@ -91,12 +87,12 @@ STRATIFY_BY_LABEL = True
 # ------------------------------------------------------------------
 
 # File paths (relative to project root)
-# Assuming these files are directly in spatiGNN/data/
-TOTAL_GENES_PATH = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "total_genes.pkl")
-# TOTAL_GENES_PATH = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "total_genes_imputation.pkl")
+# Assuming these files are directly in proxinet/data/
+TOTAL_GENES_PATH = os.path.join(PROJECT_ROOT, "proxinet", "data", "total_genes.pkl")
+# TOTAL_GENES_PATH = os.path.join(PROJECT_ROOT, "proxinet", "data", "total_genes_imputation.pkl")
 CELL_CONNECTED_GENE_PATH = os.path.join(
     PROJECT_ROOT,
-    "spatiGNN",
+    "proxinet",
     "data",
     # "ensembl_mapped",
     # "mouse.genes_link2cells_ensembl.txt",
@@ -104,7 +100,7 @@ CELL_CONNECTED_GENE_PATH = os.path.join(
 )
 KEGG_PAIRS_PATH = os.path.join(
     PROJECT_ROOT,
-    "spatiGNN",
+    "proxinet",
     "data",
     # "ensembl_mapped",
     # "KEGG_2019_Mouse.signaling.gene_gene_ensembl.txt",
@@ -112,13 +108,13 @@ KEGG_PAIRS_PATH = os.path.join(
 )
 CHEA_PAIRS_PATH = os.path.join(
     PROJECT_ROOT,
-    "spatiGNN",
+    "proxinet",
     "data",
     # "ensembl_mapped",
     # "ChEA_2022.mouse.gene_gene_ensembl.txt",
     "ChEA_2022.mouse.gene_gene.txt",
 )
-BAD_GENES_PATH = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "bad.pkl")
+BAD_GENES_PATH = os.path.join(PROJECT_ROOT, "proxinet", "data", "bad.pkl")
 
 # Logging configuration (Update path if necessary)
 LOG_DIR = "logs"
