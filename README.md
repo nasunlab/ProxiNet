@@ -77,14 +77,32 @@ With the environment activated, run the main script:
 python -m proxinet.merfish.main
 ```
 
+## Input Preparation
+
+All input files should be included in a single directory (`merfish_data/` in this example) and be placed under `proxinet/data/`.
+
+### 1. Gene Expression Matrices
+
+### 2. Positive Cell Pairs
+
+### 3. Train, Validation and Test Split
+
+### 4. Metadata
+
+### 5. Coordinates
+
+## Configuration
+
+All hyper-parameters are stored in the configuration file `proxinet/config/config.py`.
+
 ## Project Structure
 
 The minimal project structure includes:
 
 ```
-proxinet/
+ProxiNet/
 ├── environment.yml                     # Conda environment specification
-├── spatiGNN/
+├── proxinet/
 │   ├── __init__.py
 │   ├── config/
 │   │   ├── __init__.py
@@ -123,6 +141,6 @@ proxinet/
 ## Additional Notes
 
 - **First Run**: Initial execution may take longer as the system caches graph data
-- **Data Persistence**: Graph cache in `spatiGNN/data/merfish_data/graph_cache/` speeds up subsequent runs
+- **Data Persistence**: Graph cache in `proxinet/data/merfish_data/graph_cache/` speeds up subsequent runs
 - **Logging**: Check `proxinet/logs/` directory for execution logs
-- **Configuration**: Modify settings in `spatiGNN/config/config.py` as needed
+- **Configuration**: Modify settings in `proxinet/config/config.py` as needed
