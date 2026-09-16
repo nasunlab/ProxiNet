@@ -82,14 +82,22 @@ python -m proxinet.merfish.main
 All input files should be included in a single directory (`merfish_data/` in this example) and be placed under `proxinet/data/`.
 
 ### 1. Gene Expression Matrices
+Gene expression matrices should be saved in AnnData object `.h5ad` under a folder named `gene_exp_matrix_sliced/` with each individual file records raw expression for a sample. In the MERFISH case we expect the file names to be `Zhuang-ABCA-1001.h5ad`, `Zhuang-ABCA-1002.h5ad`, ...
 
 ### 2. Positive Cell Pairs
+All cell pairs meeting the proximity threshold are pre-calculated and saved in a file named "all_edges_weight.parquet" for faster data preparation.
 
 ### 3. Train, Validation and Test Split
+A file named `split_manifest.csv` labels which sample belongs to the train group, the validation group or the test group. ProxiNet will automatically sampled a split if the file is not provided.
 
 ### 4. Metadata
+A metadata file records the hierarchy of cell labels and their sample labels. The information are saved in a file named `metadata.pkl`.
 
 ### 5. Coordinates
+This file is required if training with inference mode is turned on. The file named `all_coordinates.parquet` contains all spatial coordinates for all the samples.
+
+### 6. Graph Cache
+Graph caches speed up repeated runs and are generated in the `graph_cache/` folder at the first run. Preprocessing is optional.
 
 ## Configuration
 
@@ -115,8 +123,9 @@ ProxiNet/
 │   │   ├── ChEA_2022.mouse.gene_gene.txt
 │   │   └── merfish_data/
 │   │       ├── metadata.pkl
-│   │       ├── all_edges.parquet
+│   │       ├── all_edges_weight.parquet
 │   │       ├── split_manifest.csv
+│   │       ├── all_coordinates.parquet # Optional coordinate file
 │   │       ├── gene_exp_matrix_sliced/
 │   │       └── graph_cache/            # Optional cache directory
 │   ├── merfish/
