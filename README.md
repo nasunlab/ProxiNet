@@ -79,7 +79,7 @@ python -m proxinet.merfish.main
 
 ## Input Preparation
 
-All input files should be included in a single directory (`merfish_data/` in this example) and be placed under `proxinet/data/`.
+All input files should be included in a single directory (`merfish_data/` in this example) and be placed under `proxinet/data/`. We also include part of the scripts used to pre-generate these files in the `jupyter_notebooks/`.
 
 ### 1. Gene Expression Matrices
 Gene expression matrices should be saved in AnnData object `.h5ad` under a folder named `gene_exp_matrix_sliced/` with each individual file records raw expression for a sample. In the MERFISH case we expect the file names to be `Zhuang-ABCA-1001.h5ad`, `Zhuang-ABCA-1002.h5ad`, ...
