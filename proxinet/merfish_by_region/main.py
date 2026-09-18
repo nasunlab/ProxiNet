@@ -36,7 +36,6 @@ from ..config.config import (
     LEARNING_RATE,  # Import the learning rate
     NUM_EPOCHS,  # Import the number of epochs
     TRAIN,
-    INFERENCE,
     TRAIN_WITH_INFERENCE,
 )
 from ..utils.data_processing import (

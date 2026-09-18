@@ -497,7 +497,7 @@ def main():
         
         return
 
-    if TRAIN and not TRAIN_WITH_INFERENCE and not TRAIN_WITH_IMPUTATION:
+    if TRAIN and not TRAIN_WITH_INFERENCE:
         try:
             # Pass val_graphs to the trainer
             trainer.train(
