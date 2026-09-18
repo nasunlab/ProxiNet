@@ -33,7 +33,6 @@ from spatiGNN.config.config import (
     GENE_2_GENE,
     FULL_GENE,
     FULL_CELL,
-    TRAIN_WITH_IMPUTATION,
 )
 
 
@@ -1287,8 +1286,6 @@ def prepare_graph_data(
     # matrix = 1 / (1 + np.exp(-matrix)) # Sigmoid transform of the matrix
     if FULL_GENE == True:
         matrix[matrix == 0.0] = 1e-2
-    elif TRAIN_WITH_IMPUTATION == True:
-        matrix[matrix == 0.0] = 1.0
     nonzero = matrix.nonzero()  # Compute nonzero indices AFTER all filtering
     logging.info(f"Expression matrix shape after processing: {matrix.shape}")
     logging.info(f"Number of non-zero gene-cell interactions: {len(nonzero[0])}")
