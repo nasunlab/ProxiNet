@@ -2,6 +2,8 @@
 
 This package implements full framework of ProxiNet which includes a main module (ProxiGNN) and two downstream processers (Predictor and Embedder). It provides flexible setting of parameters as well as choices of training samples. The following guide provides instructions from setting up ProxiNet, preparing input to running the package locally.
 
+<img width="900" alt="Model_Framework" src="https://github.com/user-attachments/assets/e91004f3-2d7d-41d0-a1ad-82e3c22cead2" />
+
 ## Prerequisites
 
 Before you begin, ensure your system has the following installed:
