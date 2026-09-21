@@ -35,7 +35,6 @@ from ..config.config import (
     LOGGING_LEVEL,  # Import the logging level
     LEARNING_RATE,  # Import the learning rate
     NUM_EPOCHS,  # Import the number of epochs
-    TRAIN,
     TRAIN_WITH_INFERENCE,
 )
 from ..utils.data_processing import (
@@ -538,7 +537,7 @@ def main():
     )
     logging.info("Inferencer initialized.")
     
-    if INFERENCE or TRAIN_WITH_INFERENCE:
+    if TRAIN_WITH_INFERENCE:
         try:
             inferencer.train(
                 train_graphs=train_graphs,
