@@ -104,7 +104,7 @@ Graph caches speed up repeated runs and are generated in the `graph_cache/` fold
 ## Configuration
 
 All hyper-parameters are stored in the configuration file `proxinet/config/config.py`. Important parameters include:
-- **MERFISH_DIR**: The directory holds all input datasets for MERFISH samples (default as `proxinet/data/MERFISH_data/`).
+- **MERFISH_DIR**: The directory holds all input datasets for MERFISH samples (default as `proxinet/data/MERFISH_data/`). For STARMap samples or Slide-seq samples, please use other paths like STARMAP_DIR or SLIDESEQ_DIR pointed to created folder.
 - **LEARNING_RATE**: The initial learning rate (default as 1e-4).
 - **RESUME_TRAINING**: Whether the run is continue training on a saved model.
 - **MODEL_PATH**: The directory used to save the model file (default as `proxinet/trained_models_MERFISH/`).
@@ -165,3 +165,4 @@ Pre-trained models (models in prediction mode trained with all postive cell pair
 - **Data Persistence**: Graph cache in `proxinet/data/merfish_data/graph_cache/` speeds up subsequent runs
 - **Logging**: Check `proxinet/logs/` directory for execution logs
 - **Configuration**: Modify settings in `proxinet/config/config.py` as needed
+- **Data Folder**: Create a separate data folder in `proxinet/data/` if another dataset is needed
