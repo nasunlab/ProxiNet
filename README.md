@@ -2,7 +2,7 @@
 
 This package implements full framework of ProxiNet which includes a main module (ProxiGNN) and two downstream processers (Predictor and Embedder). It provides flexible setting of parameters as well as choices of training samples. The following guide provides instructions from setting up ProxiNet, preparing input to running the package locally.
 
-<img width="850" alt="Model_Framework" src="https://github.com/user-attachments/assets/e91004f3-2d7d-41d0-a1ad-82e3c22cead2" />
+<img width="2402" height="1063" alt="ProxiNet" src="https://github.com/user-attachments/assets/5962a641-3d1b-4715-971f-547efbfcbc97" />
 
 ## Prerequisites
 
@@ -157,7 +157,7 @@ ProxiNet/
 ```
 
 ## Trained Models
-Pre-trained models (models in prediction mode trained with all postive cell pairs and only postive cell pairs belonging to different subclass, a model in inference mode trained with all cells' coordinates) were uploaded to Zenodo.
+Pre-trained models (models in prediction mode trained with all postive cell pairs and only postive cell pairs belonging to different subclass, a model in inference mode trained with all cells' coordinates) will be uploaded to Zenodo.
 
 ## Additional Notes
 
@@ -166,3 +166,4 @@ Pre-trained models (models in prediction mode trained with all postive cell pair
 - **Logging**: Check `proxinet/logs/` directory for execution logs
 - **Configuration**: Modify settings in `proxinet/config/config.py` as needed
 - **Data Folder**: Create a separate data folder in `proxinet/data/` if another dataset is needed
+- **Downstream Analysis**: Check `jupyter_notebooks/` for any supporting scripts or jupyter notebooks used to perform downstream analysis
