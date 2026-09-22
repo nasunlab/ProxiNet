@@ -20,7 +20,7 @@ import scanpy
 import torch
 from tqdm import tqdm
 
-from spatiGNN.config.config import (
+from ..config.config import (
     BAD_GENES_PATH,
     CELL_CONNECTED_GENE_PATH,
     CHEA_PAIRS_PATH,

@@ -1,1 +1,4 @@
 .ipynb_checkpoints/
+merfish_data/
+slurm_gpu.sh
+GNN.out

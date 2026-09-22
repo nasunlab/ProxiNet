@@ -20,7 +20,7 @@ import wandb  # <-- Add wandb import
 from torch.amp import GradScaler, autocast  # Use torch.amp
 from tqdm import tqdm
 
-from spatiGNN.config.config import (
+from ..config.config import (
     BATCH_SIZE,
     DEVICE,
     LEARNING_RATE,
@@ -47,7 +47,7 @@ from spatiGNN.config.config import (
 #     save_checkpoint,
 #     load_checkpoint,
 # )
-from spatiGNN.training.evaluation import (
+from ..training.evaluation import (
     compute_auc,
     compute_auc_weight,
     compute_loss,
@@ -60,7 +60,7 @@ logger = logging.getLogger(__name__)  # Use logger instance
 # --- End Logging Setup ---
 
 # --- Import helpers AFTER logging is set up ---
-from spatiGNN.utils.helpers import (
+from ..utils.helpers import (
     batch_negative_edge,
     batch_negative_edge_with_weight,
     get_feat_dict_on_device,

@@ -7,7 +7,7 @@ from dgl.nn import EdgePredictor
 from sklearn.metrics import accuracy_score, auc, precision_recall_curve
 from torch import nn
 
-from spatiGNN.config.config import DROPOUT_RATE_3, USE_WEIGHT
+from ..config.config import DROPOUT_RATE_3, USE_WEIGHT
 
 
 class DotPredictor(nn.Module):

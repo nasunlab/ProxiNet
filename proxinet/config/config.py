@@ -52,7 +52,8 @@ RESUME_TRAINING = False
 # RESUME_TRAINING = True
 START_EPOCH = 'best'
 # MODEL_PATH = pathlib.Path("trained_models")
-MODEL_PATH = pathlib.Path(f"trained_models_{DATASET}")
+# MODEL_PATH = pathlib.Path(f"trained_models_{DATASET}")
+MODEL_PATH = pathlib.Path(f"test_trained_models_{DATASET}")
 # MODEL_PATH = pathlib.Path(f"trained_models_slideseq_to_{DATASET}")
 # MODEL_PATH = pathlib.Path(f"trained_inferencers_{DATASET}")
 TRAIN = True
@@ -89,29 +90,22 @@ STRATIFY_BY_LABEL = True
 # File paths (relative to project root)
 # Assuming these files are directly in proxinet/data/
 TOTAL_GENES_PATH = os.path.join(PROJECT_ROOT, "proxinet", "data", "total_genes.pkl")
-# TOTAL_GENES_PATH = os.path.join(PROJECT_ROOT, "proxinet", "data", "total_genes_imputation.pkl")
 CELL_CONNECTED_GENE_PATH = os.path.join(
     PROJECT_ROOT,
     "proxinet",
     "data",
-    # "ensembl_mapped",
-    # "mouse.genes_link2cells_ensembl.txt",
     "mouse.genes_link2cells.txt",
 )
 KEGG_PAIRS_PATH = os.path.join(
     PROJECT_ROOT,
     "proxinet",
     "data",
-    # "ensembl_mapped",
-    # "KEGG_2019_Mouse.signaling.gene_gene_ensembl.txt",
     "KEGG_2019_Mouse.signaling.gene_gene.txt",
 )
 CHEA_PAIRS_PATH = os.path.join(
     PROJECT_ROOT,
     "proxinet",
     "data",
-    # "ensembl_mapped",
-    # "ChEA_2022.mouse.gene_gene_ensembl.txt",
     "ChEA_2022.mouse.gene_gene.txt",
 )
 BAD_GENES_PATH = os.path.join(PROJECT_ROOT, "proxinet", "data", "bad.pkl")

@@ -19,7 +19,7 @@ import wandb  # <-- Add wandb import
 from torch.amp import GradScaler, autocast  # Use torch.amp
 from tqdm import tqdm
 
-from spatiGNN.config.config import (
+from ..config.config import (
     BATCH_SIZE,
     DEVICE,
     LEARNING_RATE,
@@ -41,7 +41,7 @@ from spatiGNN.config.config import (
     TRAIN_WITH_INFERENCE,
 )
 
-from spatiGNN.training.evaluation import (
+from ..training.evaluation import (
     compute_loss_coordinates,
     evaluate_embedder,
 )
@@ -51,7 +51,7 @@ logger = logging.getLogger(__name__)  # Use logger instance
 # --- End Logging Setup ---
 
 # --- Import helpers AFTER logging is set up ---
-from spatiGNN.utils.helpers import (
+from ..utils.helpers import (
     get_feat_dict_on_device,
     load_checkpoint,
     load_inference_checkpoint,

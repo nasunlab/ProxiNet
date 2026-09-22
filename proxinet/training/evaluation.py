@@ -12,9 +12,9 @@ from dgl import DGLHeteroGraph
 from sklearn.metrics import accuracy_score, auc, precision_recall_curve, roc_curve
 from tqdm import tqdm
 
-from spatiGNN.config.config import DEVICE, MERFISH_DIR, STARMAP_DIR, SLIDESEQ_DIR, USE_WEIGHT
+from ..config.config import DEVICE, MERFISH_DIR, STARMAP_DIR, SLIDESEQ_DIR, USE_WEIGHT
 
-from spatiGNN.utils.helpers import batch_negative_edge, batch_negative_edge_with_weight
+from ..utils.helpers import batch_negative_edge, batch_negative_edge_with_weight
 
 # --- Logging Setup ---
 logger = logging.getLogger(__name__)  # Use logger instance

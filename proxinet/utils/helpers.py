@@ -11,9 +11,9 @@ import scipy.sparse as sp
 import torch
 import scanpy
 
-from spatiGNN.config.config import DEVICE, GENE_2_GENE, USE_WEIGHT, FULL_CELL
+from ..config.config import DEVICE, GENE_2_GENE, USE_WEIGHT, FULL_CELL
 
-from spatiGNN.utils.data_processing import get_sliced_expression_path
+from ..utils.data_processing import get_sliced_expression_path
 
 # --- Logging Setup ---
 logger = logging.getLogger(__name__)

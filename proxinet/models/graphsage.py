@@ -8,7 +8,7 @@ import torch.nn.functional as F
 from dgl.nn import HeteroEmbedding, HeteroLinear, SAGEConv
 from torch import nn
 
-from spatiGNN.config.config import DROPOUT_RATE_1, DROPOUT_RATE_2, DEVICE
+from ..config.config import DROPOUT_RATE_1, DROPOUT_RATE_2, DEVICE
 
 # --- Logging Setup ---
 logger = logging.getLogger(__name__)
