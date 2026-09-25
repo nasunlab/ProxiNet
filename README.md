@@ -87,16 +87,56 @@ All input files should be included in a single directory (`merfish_data/` in thi
 Gene expression matrices should be saved in AnnData object `.h5ad` under a folder named `gene_exp_matrix_sliced/` with each individual file recording raw expression for a sample. In the MERFISH case we expect the file names to be `Zhuang-ABCA-1001.h5ad`, `Zhuang-ABCA-1002.h5ad`, ...
 
 ### 2. Positive Cell Pairs
-All cell pairs meeting the proximity threshold are pre-calculated and saved in a file named "all_edges_weight.parquet" for faster data preparation.
+All cell pairs meeting the proximity threshold are pre-calculated and saved in a file named "all_edges_weight.parquet" for different subclass pairs or "all_edges_weight_full.parquet" for all possible pairs for faster data preparation. An example dataframe:
+
+|         | cell1                                   | cell2                                   | dist      | group_key        |
+|---------|-----------------------------------------|-----------------------------------------|-----------|------------------|
+| 0       | 12337973014946662963454338884150812773  | 278732053422062998503433468473367425977 | 12.954244 | Zhuang-ABCA-1120 |
+| 1       | 12337973014946662963454338884150812773  | 318392550283144675635467069336078036148 | 7.514207  | Zhuang-ABCA-1120 |
+| 2       | 134640473704235439523747040718731815308 | 175971015423130372448550179493738890459 | 14.324494 | Zhuang-ABCA-1120 |
+| ...     | ...                                     | ...                                     | ...       | ...              |
+| 3461096 | 184254955707934534547341151624603508675 | 89974350878783626079509478447426907899  | 3.768522  | Zhuang-ABCA-1046 |
+| 3461097 | 203747882727374711207087339467477375615 | 80947659618458226984262515851443439617  | 1.319893  | Zhuang-ABCA-1046 |
+| 3461098 | 80947659618458226984262515851443439617  | 89974350878783626079509478447426907899  | 17.707741 | Zhuang-ABCA-1046 |
 
 ### 3. Train, Validation and Test Split
-A file named `split_manifest.csv` labels which sample belongs to the train group, the validation group or the test group. ProxiNet will automatically sampled a split if the file is not provided.
+A file named `split_manifest.csv` labels which sample belongs to the train group, the validation group or the test group. ProxiNet will automatically sampled a split if the file is not provided. An example dataframe:
+
+|     | sample_id        | split |
+|-----|------------------|-------|
+| 0   | Zhuang-ABCA-1001 | train |
+| 1   | Zhuang-ABCA-1002 | train |
+| 2   | Zhuang-ABCA-1003 | val   |
+| ..  | ...              | ...   |
+| 236 | Zhuang-ABCA-4001 | test  |
+| 237 | Zhuang-ABCA-4002 | train |
+| 238 | Zhuang-ABCA-4003 | train |
 
 ### 4. Metadata
-A metadata file records the hierarchy of cell labels and their sample labels. The information are saved in a file named `metadata.pkl`.
+A metadata file records the hierarchy of cell labels and their sample labels. The information are saved in a file named `metadata.pkl`. An example dataframe:
+
+|          | NAME                                    | label            |
+|----------|-----------------------------------------|------------------|
+| 0        | 182941331246012878296807398333956011710 | Zhuang-ABCA-1089 |
+| 1        | 221260934538535633595532020856387724686 | Zhuang-ABCA-1089 |
+| 2        | 22228792606814781533240955623030943708  | Zhuang-ABCA-1089 |
+| ...      | ...                                     | ...              |
+| 11645471 | 32317399564312907213846667957826182632  | Zhuang-ABCA-4001 |
+| 11645472 | 54832320688289368628112079037767349797  | Zhuang-ABCA-4001 |
+| 11645473 | 329803029697740405562675653447986491968 | Zhuang-ABCA-4001 |
 
 ### 5. Coordinates
-This file is required if training with inference mode is turned on. The file named `all_coordinates.parquet` contains all spatial coordinates for all the samples.
+This file is required if training with inference mode is turned on. The file named `all_coordinates.parquet` contains all spatial coordinates for all the samples. An example dataframe:
+
+|         | cell                                    | group_key        | x           | y           | class            |
+|---------|-----------------------------------------|------------------|-------------|-------------|------------------|
+| 0       | 182941331246012878296807398333956011710 | Zhuang-ABCA-1089 | 682.522115  | 3366.482577 | 049 Lamp5 Gaba   |
+| 1       | 221260934538535633595532020856387724686 | Zhuang-ABCA-1089 | 667.689736  | 3442.240600 | 331 Peri NN      |
+| 2       | 22228792606814781533240955623030943708  | Zhuang-ABCA-1089 | 638.730954  | 3474.327626 | 319 Astro-TE NN  |
+| ...     | ...                                     | ...              | ...         | ...         | ...              |
+| 5822734 | 32317399564312907213846667957826182632  | Zhuang-ABCA-4001 | 3642.379383 | 3875.565252 | 333 Endo NN      |
+| 5822735 | 54832320688289368628112079037767349797  | Zhuang-ABCA-4001 | 3646.695589 | 3882.507767 | 333 Endo NN      |
+| 5822736 | 329803029697740405562675653447986491968 | Zhuang-ABCA-4001 | 3648.708234 | 3838.877611 | 330 VLMC NN      |
 
 ### 6. Graph Cache
 Graph caches speed up repeated runs and are generated in the `graph_cache/` folder at the first run. Preprocessing is optional.
