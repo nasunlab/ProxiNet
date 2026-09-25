@@ -87,7 +87,7 @@ All input files should be included in a single directory (`merfish_data/` in thi
 Gene expression matrices should be saved in AnnData object `.h5ad` under a folder named `gene_exp_matrix_sliced/` with each individual file recording raw expression for a sample. In the MERFISH case we expect the file names to be `Zhuang-ABCA-1001.h5ad`, `Zhuang-ABCA-1002.h5ad`, ...
 
 ### 2. Positive Cell Pairs
-All cell pairs meeting the proximity threshold are pre-calculated and saved in a file named "all_edges_weight.parquet" for different subclass pairs or "all_edges_weight_full.parquet" for all possible pairs for faster data preparation. An example dataframe:
+All cell pairs meeting the proximity threshold are pre-calculated and saved in a file named `all_edges_weight.parquet` for different subclass pairs or `all_edges_weight_full.parquet` for all possible pairs for faster data preparation. An example dataframe:
 
 |         | cell1                                   | cell2                                   | dist      | group_key        |
 |---------|-----------------------------------------|-----------------------------------------|-----------|------------------|
