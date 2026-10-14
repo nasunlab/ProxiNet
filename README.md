@@ -1,6 +1,8 @@
 # ProxiNet: A Heterogeneous Graph Neural Network for Inferring Spatial Organization of the Brain from Single-Cell Transcriptomics
 
-This package implements full framework of ProxiNet which includes a main module (ProxiGNN) and two downstream processers (Predictor and Embedder). It provides flexible setting of parameters as well as choices of training samples. The following guide provides instructions from setting up ProxiNet, preparing input to running the package locally.
+This package implements full framework of ProxiNet which includes a main module (ProxiGNN) and two downstream processers (Predictor and Embedder). It provides flexible setting of parameters as well as choices of training samples. The following guide provides instructions from setting up ProxiNet, preparing input to running the package locally. 
+
+Citation: Zhan, Y., Yan, B., Zhang, A., Kellis, M. and Sun, N. (2026). ProxiNet transfers spatially learned cellular proximity to dissociated single-cell transcriptomes. bioRxiv. doi: https://doi.org/10.64898/2026.09.25.754372.
 
 <img width="2402" height="1063" alt="ProxiNet" src="https://github.com/user-attachments/assets/5962a641-3d1b-4715-971f-547efbfcbc97" />
 
