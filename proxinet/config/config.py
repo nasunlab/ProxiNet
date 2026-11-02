@@ -27,6 +27,8 @@ MERFISH_DIR = os.path.join(PROJECT_ROOT, "proxinet", "data", "merfish_data")
 STARMAP_DIR = os.path.join(PROJECT_ROOT, "proxinet", "data", "starmap_data")
 SLIDESEQ_DIR = os.path.join(PROJECT_ROOT, "proxinet", "data", "slideseq_data")
 MERFISH_REGION_DIR = os.path.join(PROJECT_ROOT, "proxinet", "data", "merfish_region_data")
+XENIUM_DIR = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "xenium_data")
+STEREOSEQ_DIR = os.path.join(PROJECT_ROOT, "spatiGNN", "data", "stereoseq_data")
 
 # --- Add Merfish sliced directory ---
 # MERFISH_GENE_EXP_DIR = pathlib.Path(MERFISH_DIR) / "gene_exp_matrix"
@@ -51,8 +53,9 @@ NUM_EPOCHS = 300
 RESUME_TRAINING = False
 # RESUME_TRAINING = True
 START_EPOCH = 'best'
-# MODEL_PATH = pathlib.Path("trained_models")
-MODEL_PATH = pathlib.Path(f"trained_models_{DATASET}")
+MODEL_PATH = pathlib.Path("trained_models")
+# MODEL_PATH = pathlib.Path(f"trained_models_{DATASET}")
+# MODEL_PATH = pathlib.Path(f"trained_models_full_pairs_{DATASET}")
 # MODEL_PATH = pathlib.Path(f"trained_models_slideseq_to_{DATASET}")
 # MODEL_PATH = pathlib.Path(f"trained_inferencers_{DATASET}")
 TRAIN = True

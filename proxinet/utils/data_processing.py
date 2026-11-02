@@ -29,6 +29,8 @@ from ..config.config import (
     SLIDESEQ_DIR,
     STARMAP_DIR,
     MERFISH_REGION_DIR,
+    XENIUM_DIR,
+    STEREOSEQ_DIR,
     TOTAL_GENES_PATH,
     GENE_2_GENE,
     FULL_GENE,
@@ -1093,6 +1095,318 @@ def process_merfish_by_region_data() -> Tuple[
     )
 
 
+def process_xenium_data() -> Tuple[
+    Optional[pd.DataFrame],
+    Dict[str, List[int]],
+    Dict[str, List[int]],
+    Dict[str, List[float]],
+    Dict[str, Dict[int, List[int]]],
+    Dict[str, List[str]],
+    List[str],  # train keys
+    List[str],  # test keys
+    Dict[str, List[str]],  # groups (redefined from process_dataset)
+    pd.DataFrame,  # metadata
+]:
+    """Process the Xenium dataset using a consolidated Parquet file.
+
+    Expects `all_edges.parquet` and `metadata.pkl` in {XENIUM_DIR}/
+    Also loads train/test split information if `split_manifest.csv` exists.
+    """
+    
+    logging.info(f"--- Starting Xenium Data Processing from {XENIUM_DIR} ---")
+    metadata_path = os.path.join(XENIUM_DIR, "metadata.pkl")
+    logging.info(f"Loading Xenium metadata from {metadata_path}...")
+    metadata = pd.read_pickle(metadata_path)
+    logging.info("Xenium metadata loaded.")
+
+    # Use the new function to load from Parquet
+    # all_edges_df, edges_2_from, edges_2_to, edges_dict, groups = (
+        # process_dataset_from_parquet(
+            # MERFISH_DIR,
+            # metadata,
+            # parquet_filename="all_edges.parquet",
+        # )
+    # )
+    
+    if FULL_CELL == True:
+        edgefile = "all_edges_weight_full.parquet"
+    else:
+        edgefile = "all_edges_weight.parquet"
+    all_edges_df, edges_2_from, edges_2_to, edges_w, edges_dict, groups = (
+        process_dataset_from_parquet_with_weight(
+            XENIUM_DIR,
+            metadata,
+            parquet_filename=edgefile,
+        )
+    )
+
+    # --- Load Train/Val/Test Split ---
+    train_keys, val_keys, test_keys = [], [], []
+    manifest_path = os.path.join(XENIUM_DIR, "split_manifest.csv")
+    all_group_keys = list(groups.keys())  # Get all keys present in the data
+    try:
+        logging.info(f"Attempting to load train/val/test split from {manifest_path}...")
+        manifest = pd.read_csv(manifest_path)
+        manifest["split"] = manifest["split"].astype(str).str.lower()
+
+        # Extract keys for each split
+        train_keys = manifest[manifest["split"] == "train"]["sample_id"].tolist()
+        val_keys = manifest[manifest["split"] == "val"]["sample_id"].tolist()
+        test_keys = manifest[manifest["split"] == "test"]["sample_id"].tolist()
+
+        # Filter keys to only include those actually present in the loaded data groups
+        train_keys = [k for k in train_keys if k in all_group_keys]
+        val_keys = [k for k in val_keys if k in all_group_keys]
+        test_keys = [k for k in test_keys if k in all_group_keys]
+
+        logging.info(
+            f"Loaded split from manifest: {len(train_keys)} train, {len(val_keys)} val, {len(test_keys)} test keys.",
+        )
+
+        # Basic validation: Ensure no overlap between splits
+        if (
+            (set(train_keys) & set(val_keys))
+            or (set(train_keys) & set(test_keys))
+            or (set(val_keys) & set(test_keys))
+        ):
+            logging.warning(
+                "Overlap detected between train/val/test splits from manifest!",
+            )
+            # Depending on policy, could raise error or just warn
+
+    except FileNotFoundError:
+        logging.warning(
+            f"Split manifest {manifest_path} not found. Performing default random 80/10/10 split.",
+        )
+        # Fallback to random split
+        from sklearn.model_selection import train_test_split
+
+        from spatiGNN.config.config import (  # Assume VAL_FRACTION exists
+            RANDOM_SEED,
+            TRAIN_FRACTION,
+            VAL_FRACTION,
+        )
+
+        if all_group_keys:
+            if len(all_group_keys) < 3:  # Need at least 3 samples for 3-way split
+                logging.exception(
+                    f"Cannot perform 3-way split with only {len(all_group_keys)} samples. Adjust fractions or manifest.",
+                )
+                # Assign all to train, empty val/test as a fallback?
+                train_keys = all_group_keys
+                val_keys, test_keys = [], []
+            else:
+                # Calculate split sizes
+                test_size = 1.0 - TRAIN_FRACTION - VAL_FRACTION
+                val_relative_size = VAL_FRACTION / (TRAIN_FRACTION + VAL_FRACTION)
+
+                if test_size <= 0 or val_relative_size <= 0 or val_relative_size >= 1:
+                    logging.exception(
+                        f"Invalid train/val fractions ({TRAIN_FRACTION}/{VAL_FRACTION}). Cannot perform split.",
+                    )
+                    train_keys = all_group_keys  # Fallback: all to train
+                    val_keys, test_keys = [], []
+                else:
+                    # Split into train+val and test
+                    train_val_keys, test_keys = train_test_split(
+                        all_group_keys,
+                        test_size=test_size,
+                        random_state=RANDOM_SEED,
+                    )
+                    # Split train+val into train and val
+                    train_keys, val_keys = train_test_split(
+                        train_val_keys,
+                        test_size=val_relative_size,  # Relative to train_val set
+                        random_state=RANDOM_SEED,  # Use same seed for consistency
+                    )
+                    logging.info(
+                        f"Performed random split: {len(train_keys)} train, {len(val_keys)} val, {len(test_keys)} test keys.",
+                    )
+        else:
+            logging.warning("No group keys found to perform split.")
+            train_keys, val_keys, test_keys = [], [], []
+
+    except Exception as e:
+        logging.error(
+            f"Error loading or processing split manifest {manifest_path}: {e}. Using empty splits.",
+            exc_info=True,
+        )
+        train_keys, val_keys, test_keys = [], [], []
+    # --- End Split Loading ---
+
+    # Adjust return tuple to include val_keys
+    # New signature: -> Tuple[..., List[str], List[str], List[str], ...]
+    logging.info("--- Finished Merfish Data Processing ---")
+    return (
+        all_edges_df,
+        edges_2_from,
+        edges_2_to,
+        edges_w,
+        edges_dict,
+        train_keys,
+        val_keys,
+        test_keys,
+        groups,
+        metadata,
+    )
+
+
+def process_stereoseq_data() -> Tuple[
+    Optional[pd.DataFrame],
+    Dict[str, List[int]],
+    Dict[str, List[int]],
+    Dict[str, List[float]],
+    Dict[str, Dict[int, List[int]]],
+    Dict[str, List[str]],
+    List[str],  # train keys
+    List[str],  # test keys
+    Dict[str, List[str]],  # groups (redefined from process_dataset)
+    pd.DataFrame,  # metadata
+]:
+    """Process the stereoseq dataset using a consolidated Parquet file.
+
+    Expects `all_edges.parquet` and `metadata.pkl` in {STEREOSEQ_DIR}/
+    Also loads train/test split information if `split_manifest.csv` exists.
+    """
+    
+    logging.info(f"--- Starting Stereo-seq Data Processing from {STEREOSEQ_DIR} ---")
+    metadata_path = os.path.join(STEREOSEQ_DIR, "metadata.pkl")
+    logging.info(f"Loading Stereo-seq metadata from {metadata_path}...")
+    metadata = pd.read_pickle(metadata_path)
+    logging.info("Stereo-seq metadata loaded.")
+
+    # Use the new function to load from Parquet
+    # all_edges_df, edges_2_from, edges_2_to, edges_dict, groups = (
+        # process_dataset_from_parquet(
+            # MERFISH_DIR,
+            # metadata,
+            # parquet_filename="all_edges.parquet",
+        # )
+    # )
+    
+    if FULL_CELL == True:
+        edgefile = "all_edges_weight_full.parquet"
+    else:
+        edgefile = "all_edges_weight.parquet"
+    all_edges_df, edges_2_from, edges_2_to, edges_w, edges_dict, groups = (
+        process_dataset_from_parquet_with_weight(
+            STEREOSEQ_DIR,
+            metadata,
+            parquet_filename=edgefile,
+        )
+    )
+
+    # --- Load Train/Val/Test Split ---
+    train_keys, val_keys, test_keys = [], [], []
+    manifest_path = os.path.join(STEREOSEQ_DIR, "split_manifest.csv")
+    all_group_keys = list(groups.keys())  # Get all keys present in the data
+    try:
+        logging.info(f"Attempting to load train/val/test split from {manifest_path}...")
+        manifest = pd.read_csv(manifest_path)
+        manifest["split"] = manifest["split"].astype(str).str.lower()
+
+        # Extract keys for each split
+        train_keys = manifest[manifest["split"] == "train"]["sample_id"].tolist()
+        val_keys = manifest[manifest["split"] == "val"]["sample_id"].tolist()
+        test_keys = manifest[manifest["split"] == "test"]["sample_id"].tolist()
+
+        # Filter keys to only include those actually present in the loaded data groups
+        train_keys = [k for k in train_keys if k in all_group_keys]
+        val_keys = [k for k in val_keys if k in all_group_keys]
+        test_keys = [k for k in test_keys if k in all_group_keys]
+
+        logging.info(
+            f"Loaded split from manifest: {len(train_keys)} train, {len(val_keys)} val, {len(test_keys)} test keys.",
+        )
+
+        # Basic validation: Ensure no overlap between splits
+        if (
+            (set(train_keys) & set(val_keys))
+            or (set(train_keys) & set(test_keys))
+            or (set(val_keys) & set(test_keys))
+        ):
+            logging.warning(
+                "Overlap detected between train/val/test splits from manifest!",
+            )
+            # Depending on policy, could raise error or just warn
+
+    except FileNotFoundError:
+        logging.warning(
+            f"Split manifest {manifest_path} not found. Performing default random 80/10/10 split.",
+        )
+        # Fallback to random split
+        from sklearn.model_selection import train_test_split
+
+        from spatiGNN.config.config import (  # Assume VAL_FRACTION exists
+            RANDOM_SEED,
+            TRAIN_FRACTION,
+            VAL_FRACTION,
+        )
+
+        if all_group_keys:
+            if len(all_group_keys) < 3:  # Need at least 3 samples for 3-way split
+                logging.exception(
+                    f"Cannot perform 3-way split with only {len(all_group_keys)} samples. Adjust fractions or manifest.",
+                )
+                # Assign all to train, empty val/test as a fallback?
+                train_keys = all_group_keys
+                val_keys, test_keys = [], []
+            else:
+                # Calculate split sizes
+                test_size = 1.0 - TRAIN_FRACTION - VAL_FRACTION
+                val_relative_size = VAL_FRACTION / (TRAIN_FRACTION + VAL_FRACTION)
+
+                if test_size <= 0 or val_relative_size <= 0 or val_relative_size >= 1:
+                    logging.exception(
+                        f"Invalid train/val fractions ({TRAIN_FRACTION}/{VAL_FRACTION}). Cannot perform split.",
+                    )
+                    train_keys = all_group_keys  # Fallback: all to train
+                    val_keys, test_keys = [], []
+                else:
+                    # Split into train+val and test
+                    train_val_keys, test_keys = train_test_split(
+                        all_group_keys,
+                        test_size=test_size,
+                        random_state=RANDOM_SEED,
+                    )
+                    # Split train+val into train and val
+                    train_keys, val_keys = train_test_split(
+                        train_val_keys,
+                        test_size=val_relative_size,  # Relative to train_val set
+                        random_state=RANDOM_SEED,  # Use same seed for consistency
+                    )
+                    logging.info(
+                        f"Performed random split: {len(train_keys)} train, {len(val_keys)} val, {len(test_keys)} test keys.",
+                    )
+        else:
+            logging.warning("No group keys found to perform split.")
+            train_keys, val_keys, test_keys = [], [], []
+
+    except Exception as e:
+        logging.error(
+            f"Error loading or processing split manifest {manifest_path}: {e}. Using empty splits.",
+            exc_info=True,
+        )
+        train_keys, val_keys, test_keys = [], [], []
+    # --- End Split Loading ---
+
+    # Adjust return tuple to include val_keys
+    # New signature: -> Tuple[..., List[str], List[str], List[str], ...]
+    logging.info("--- Finished Merfish Data Processing ---")
+    return (
+        all_edges_df,
+        edges_2_from,
+        edges_2_to,
+        edges_w,
+        edges_dict,
+        train_keys,
+        val_keys,
+        test_keys,
+        groups,
+        metadata,
+    )
+
+    
 def get_sliced_expression_path(base_data_dir: str | Path, group_key: str) -> Path:
     """Return path to a pre-sliced h5ad file for a given group key, assuming a standard subfolder.
 
