@@ -199,7 +199,7 @@ ProxiNet/
 ```
 
 ## Trained Models
-Pre-trained models (models in prediction mode trained with all postive cell pairs and only postive cell pairs belonging to different subclass, a model in inference mode trained with all cells' coordinates) will be uploaded to Zenodo.
+Pre-trained models on mouse brain MERFISH (models in prediction mode trained with all positive cell pairs and only postive cell pairs belonging to different subclass, a model in inference mode trained with all cells' coordinates) were uploaded to Zenodo repository https://zenodo.org/records/24760044.
 
 ## Additional Notes
 
