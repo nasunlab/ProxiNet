@@ -28,10 +28,6 @@ from ..config.config import (
     LOG_DIR,
     get_log_file,
     RANDOM_SEED,  # Import the seed
-    MERFISH_DIR,  # Ensure MERFISH_DIR is imported here
-    STARMAP_DIR,  # Ensure STARMAP_DIR is imported here
-    SLIDESEQ_DIR,  # Ensure SLIDESEQ_DIR is imported here
-    MERFISH_REGION_DIR,
     XENIUM_DIR,
     LOGGING_LEVEL,  # Import the logging level
     LEARNING_RATE,  # Import the learning rate
